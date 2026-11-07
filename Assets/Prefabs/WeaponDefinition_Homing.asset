@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c310a71300f291a43bb045cda4f51580, type: 3}
+  m_Name: WeaponDefinition_Homing
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinition
+  weaponID: ID_HomingNormal
+  weaponType: 2
+  firePatternType: 0
+  sprite: {fileID: 0}
+  burstCount: 1
+  Damage: 10
+  Speed: 10
+  Range: 0
+  cooldown: 0
+  isPiercing: 0
+  color: {r: 1, g: 0.8975444, b: 0, a: 1}
+  missilePrefab: {fileID: 4593824285828983519, guid: ade842ad7c6b29041973bbe4e6a08085, type: 3}

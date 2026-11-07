@@ -1,9 +1,12 @@
+using System;
+using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem.XR;
 
 
 public class EnemyController : MonoBehaviour
 {
-    private float m_moveSpeed = 5;
+    private float m_moveSpeed = 1;
     private Vector3 m_moveDir;
     private Rigidbody2D m_rigidbody2D;
     private Transform m_playerTransform;
@@ -13,18 +16,7 @@ public class EnemyController : MonoBehaviour
     void Awake()
     {
         m_rigidbody2D = GetComponent<Rigidbody2D>();
-        if(m_rigidbody2D == null)
-        {
-            Debug.LogError("Rigidbody2D is NULL");
-            return;
-        }
-
         m_spriteRenderer = GetComponent<SpriteRenderer>();
-        if (m_spriteRenderer == null)
-        {
-            Debug.LogError("SpriteRenderer is NULL");
-            return;
-        }
     }
 
     public void SetTarget(Transform pTransform)

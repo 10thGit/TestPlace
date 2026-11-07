@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 2638633033149260954}
   - component: {fileID: 1481840605183634443}
   - component: {fileID: 3676852821349331239}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -177,6 +177,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_healthPrefab: {fileID: 2645054745229201850, guid: 5c36f8bad3d78f549a7e61319669b28d, type: 3}
+  originalColor: {r: 1, g: 1, b: 1, a: 0}
+  originalScale: {x: 0, y: 0, z: 0}
 --- !u!114 &3676852821349331239
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -6,6 +6,7 @@ public class EnemyManager : MonoBehaviour
     [SerializeField] private EnemyController m_enemyPrefab;
     [SerializeField] private Transform m_playerTransform;
     [SerializeField] private int m_maxEnemyCount = 10;
+    [SerializeField] private BloodEffectPool bloodEffectPool;
 
     private EnemyController[] m_enemies = null;
 
@@ -32,6 +33,8 @@ public class EnemyManager : MonoBehaviour
             m_enemies[i].transform.SetParent(transform);
             m_enemies[i].SetTarget(m_playerTransform);
             m_enemies[i].SetColor(new Color(Random.Range(0f, 1f), Random.Range(0f, 1f), Random.Range(0f, 1f)));
+            m_enemies[i].GetComponent<EnemyHealth>().OnDied += HandleEnemyDieEvent;
+            m_enemies[i].GetComponent<EnemyHealth>().OnHit += HandleEnemyHitEvent;
         }
 
 
@@ -52,6 +55,27 @@ public class EnemyManager : MonoBehaviour
             default:
                 break;
         }
+    }
+
+    private void OnDestroy()
+    {
+        for (int i = 0; i < m_maxEnemyCount; i++)
+        {
+            if (m_enemies[i] != null)
+            {
+                m_enemies[i].GetComponent<EnemyHealth>().OnDied -= HandleEnemyDieEvent;
+                m_enemies[i].GetComponent<EnemyHealth>().OnHit -= HandleEnemyHitEvent;
+            }
+        }
+    }
+
+    public void HandleEnemyDieEvent(Color color, Vector3 hitPoint, Vector3 direction)
+    {
+        bloodEffectPool.Show(color, hitPoint, direction, BloodEffectPool.BloodEffectType.large);
+    }
+    public void HandleEnemyHitEvent(Color color, Vector3 hitPoint, Vector3 direction)
+    {
+        bloodEffectPool.Show(color, hitPoint, direction, BloodEffectPool.BloodEffectType.small);
     }
 
     public void EnemySpawn1()
