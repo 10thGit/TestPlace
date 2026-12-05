@@ -102,4 +102,12 @@ public class WeaponController : MonoBehaviour
         currentWeaponIndex++;
         if (currentWeaponIndex >= weapons.Count) currentWeaponIndex = 0;
     }
+
+    public void SelectWeapon(string ID)
+    {
+        int index = weaponIDList.IndexOf(ID);
+        if (index < 0) return;
+
+        currentWeaponIndex = index;
+    }
 }

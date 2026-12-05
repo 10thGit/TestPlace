@@ -15,7 +15,7 @@ MonoBehaviour:
   weaponID: ID_NormalBurst
   weaponType: 0
   firePatternType: 1
-  sprite: {fileID: 0}
+  sprite: {fileID: 21300000, guid: ad7e070cece9ca042bb6c6bf00482889, type: 3}
   burstCount: 2
   Damage: 10
   Speed: 10

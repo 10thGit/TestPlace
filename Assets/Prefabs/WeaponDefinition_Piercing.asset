@@ -15,7 +15,7 @@ MonoBehaviour:
   weaponID: ID_PiercingNormal
   weaponType: 1
   firePatternType: 0
-  sprite: {fileID: 0}
+  sprite: {fileID: 21300000, guid: ad7e070cece9ca042bb6c6bf00482889, type: 3}
   burstCount: 1
   Damage: 10
   Speed: 10
