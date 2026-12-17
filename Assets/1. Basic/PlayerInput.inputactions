@@ -104,6 +104,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "Dash",
+                    "type": "Button",
+                    "id": "db4ae1b3-f23e-4677-8f19-8378475635c2",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -505,8 +514,8 @@
                 },
                 {
                     "name": "",
-                    "id": "41c317ee-0f08-46e6-953c-f9f69ecbae0b",
-                    "path": "",
+                    "id": "0abf5d0b-9132-4689-9447-d772c4411ebe",
+                    "path": "<Keyboard>/r",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -516,12 +525,12 @@
                 },
                 {
                     "name": "",
-                    "id": "0abf5d0b-9132-4689-9447-d772c4411ebe",
-                    "path": "<Keyboard>/r",
+                    "id": "c715a26d-4d20-4c96-8006-1c5d55a1cea4",
+                    "path": "<Keyboard>/leftShift",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "SwitchWeapon",
+                    "action": "Dash",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
