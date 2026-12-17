@@ -3,12 +3,12 @@ using UnityEngine;
 
 public class BloodEffectController : MonoBehaviour
 {
-    Rigidbody2D rigidbody2D;
+    Rigidbody2D rigidbody2d;
     SpriteRenderer spriteRenderer;
 
     private void Awake()
     {
-        rigidbody2D = GetComponent<Rigidbody2D>();
+        rigidbody2d = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
@@ -16,8 +16,8 @@ public class BloodEffectController : MonoBehaviour
     {
         spriteRenderer.color = Color.white;
         transform.position = Vector2.zero;
-        rigidbody2D.linearVelocity = Vector2.zero;
-        rigidbody2D.angularVelocity = 0;
+        rigidbody2d.linearVelocity = Vector2.zero;
+        rigidbody2d.angularVelocity = 0;
         transform.localScale = new Vector3(1, 1, 1);
     }
 
@@ -27,8 +27,8 @@ public class BloodEffectController : MonoBehaviour
         spriteRenderer.color = color;
         Vector3 newDir = Quaternion.Euler(0, 0, Random.Range(-20, 20)) * direction;
         transform.position = position;
-        rigidbody2D.AddForce(newDir * Random.Range(4f, 8f), ForceMode2D.Impulse);
-        rigidbody2D.AddTorque(Random.Range(7f, 20f), ForceMode2D.Impulse);
+        rigidbody2d.AddForce(newDir * Random.Range(4f, 8f), ForceMode2D.Impulse);
+        rigidbody2d.AddTorque(Random.Range(7f, 20f), ForceMode2D.Impulse);
         transform.localScale = transform.localScale * Random.Range(0.4f, 0.8f);
 
         StartCoroutine(BloodEffectUpdate());
