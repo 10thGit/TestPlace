@@ -62,13 +62,18 @@ public class PlayerMovement : MonoBehaviour
             return;
 
         m_state.SetCanDash(false);
+        m_state.SetInvincible(true);
         StartCoroutine(Dash());
     }
 
     private IEnumerator Dash()
     {
         transform.position += m_lastMoveDir * m_dashSpeed;
-        yield return new WaitForSeconds(0.5f);
+
+        yield return new WaitForSeconds(0.1f);
+        m_state.SetInvincible(false);
+
+        yield return new WaitForSeconds(0.4f);
         m_state.SetCanDash(true);
     }
 }

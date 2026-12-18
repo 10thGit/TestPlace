@@ -47,6 +47,9 @@ public class PlayerAttack : MonoBehaviour
         m_trail.emitting = true;
         float elapsed = 0f;
 
+        // Attack Enemy
+
+
         while (elapsed < m_swingSpeed)
         {
             elapsed += Time.deltaTime;

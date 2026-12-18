@@ -26,33 +26,46 @@ public class PlayerSkill : MonoBehaviour
         m_state.SetCanMove(false);
         m_state.SetCanDash(false);
         m_state.SetCanAttack(false);
+        m_state.SetInvincible(true);
         StartCoroutine(Skill());
     }
 
     private IEnumerator Skill()
     {
+        // Stun Enemy
+
+
         Fader.ScreenFadeIn();
 
         yield return new WaitForSeconds(0.75f);
+
         m_skillEffect.SetActive(true);
         m_skillEffect.GetComponent<ParticleSystem>().Play();
 
         yield return new WaitForSeconds(0.5f);
+
         StartCoroutine(AfterSkill());
         Fader.ScreenFadeOut();
 
         yield return new WaitForSeconds(0.1f);
+
         m_skillEffect.SetActive(false);
     }
 
     private IEnumerator AfterSkill()
     {
+        // Attack Enemy
+
+
         m_skillCard.SetActive(true);
         Fader.ObjectFadeOut(m_skillCard.GetComponent<SpriteRenderer>());
+
         yield return new WaitForSeconds(1f);
+
         m_skillCard.SetActive(false);
         m_state.SetCanMove(true);
         m_state.SetCanDash(true);
         m_state.SetCanAttack(true);
+        m_state.SetInvincible(false);
     }
 }
