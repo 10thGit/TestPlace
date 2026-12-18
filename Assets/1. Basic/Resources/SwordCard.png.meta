@@ -1,19 +1,10 @@
 fileFormatVersion: 2
-guid: a4b15e7ad113aa5478c827d8488f8035
+guid: 1eed1751cc9bbc644af8396bc9088273
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5701414466882723394
-    second: 18_Slash-Sheet_0
-  - first:
-      213: -6965436735589524743
-    second: 18_Slash-Sheet_1
-  - first:
-      213: 8384957520210687976
-    second: 18_Slash-Sheet_2
-  - first:
-      213: 3816274411557323121
-    second: 18_Slash-Sheet_3
+      213: -1765342128324734574
+    second: 11_Justice_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -122,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: 18_Slash-Sheet_0
+      name: 11_Justice_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 453
-        height: 453
+        width: 288
+        height: 480
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,74 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: eb1ae20ffb180e0b0800000000000000
-      internalID: -5701414466882723394
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 18_Slash-Sheet_1
-      rect:
-        serializedVersion: 2
-        x: 453
-        y: 0
-        width: 453
-        height: 453
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9fadab5813cc55f90800000000000000
-      internalID: -6965436735589524743
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 18_Slash-Sheet_2
-      rect:
-        serializedVersion: 2
-        x: 906
-        y: 0
-        width: 453
-        height: 453
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8e7f5e0707a5d5470800000000000000
-      internalID: 8384957520210687976
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 18_Slash-Sheet_3
-      rect:
-        serializedVersion: 2
-        x: 1359
-        y: 0
-        width: 453
-        height: 453
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 171894a9b5126f430800000000000000
-      internalID: 3816274411557323121
+      spriteID: 2911c2effae3087e0800000000000000
+      internalID: -1765342128324734574
       vertices: []
       indices: 
       edges: []
@@ -213,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: f808640f5d45b3b4181347350fdbb2ca
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -223,10 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      18_Slash-Sheet_0: -5701414466882723394
-      18_Slash-Sheet_1: -6965436735589524743
-      18_Slash-Sheet_2: 8384957520210687976
-      18_Slash-Sheet_3: 3816274411557323121
+      11_Justice_0: -1765342128324734574
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
