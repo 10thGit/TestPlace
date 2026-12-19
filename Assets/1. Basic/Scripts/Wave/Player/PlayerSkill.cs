@@ -26,6 +26,7 @@ public class PlayerSkill : MonoBehaviour
         m_state.SetCanMove(false);
         m_state.SetCanDash(false);
         m_state.SetCanAttack(false);
+        m_state.SetCanSkill(false);
         m_state.SetInvincible(true);
         StartCoroutine(Skill());
     }
@@ -33,7 +34,22 @@ public class PlayerSkill : MonoBehaviour
     private IEnumerator Skill()
     {
         // Stun Enemy
+        var hits = Physics.OverlapBox(
+            transform.position,
+            new Vector2(30, 20),
+            Quaternion.identity
+        );
 
+        foreach (var hit in hits)
+        {
+            if (hit.tag == "Enemy")
+            {
+                //hit.GetComponent<EnemyBase>().TakeDamage(m_player.PlayerData.AttackDamage * m_player.DamageMultiply);
+                //Time.timeScale = 0;
+                //yield return new WaitForSecondsRealtime(0.025f);
+                //Time.timeScale = 1;
+            }
+        }
 
         Fader.ScreenFadeIn();
 
@@ -55,7 +71,22 @@ public class PlayerSkill : MonoBehaviour
     private IEnumerator AfterSkill()
     {
         // Attack Enemy
+        var hits = Physics.OverlapBox(
+            transform.position,
+            new Vector2(30, 20),
+            Quaternion.identity
+        );
 
+        foreach (var hit in hits)
+        {
+            if (hit.tag == "Enemy")
+            {
+                //hit.GetComponent<EnemyBase>().TakeDamage(m_player.PlayerData.AttackDamage * m_player.DamageMultiply);
+                //Time.timeScale = 0;
+                //yield return new WaitForSecondsRealtime(0.025f);
+                //Time.timeScale = 1;
+            }
+        }
 
         m_skillCard.SetActive(true);
         Fader.ObjectFadeOut(m_skillCard.GetComponent<SpriteRenderer>());
@@ -66,6 +97,7 @@ public class PlayerSkill : MonoBehaviour
         m_state.SetCanMove(true);
         m_state.SetCanDash(true);
         m_state.SetCanAttack(true);
+        m_state.SetCanSkill(true);
         m_state.SetInvincible(false);
     }
 }

@@ -33,8 +33,8 @@ public class EnemyManager : MonoBehaviour
             m_enemies[i].transform.SetParent(transform);
             m_enemies[i].SetTarget(m_playerTransform);
             m_enemies[i].SetColor(new Color(Random.Range(0f, 1f), Random.Range(0f, 1f), Random.Range(0f, 1f)));
-            m_enemies[i].GetComponent<EnemyHealth>().OnDied += HandleEnemyDieEvent;
-            m_enemies[i].GetComponent<EnemyHealth>().OnHit += HandleEnemyHitEvent;
+            m_enemies[i].GetComponent<EnemyHealthManager>().OnDied += HandleEnemyDieEvent;
+            m_enemies[i].GetComponent<EnemyHealthManager>().OnHit += HandleEnemyHitEvent;
         }
 
 
@@ -63,8 +63,8 @@ public class EnemyManager : MonoBehaviour
         {
             if (m_enemies[i] != null)
             {
-                m_enemies[i].GetComponent<EnemyHealth>().OnDied -= HandleEnemyDieEvent;
-                m_enemies[i].GetComponent<EnemyHealth>().OnHit -= HandleEnemyHitEvent;
+                m_enemies[i].GetComponent<EnemyHealthManager>().OnDied -= HandleEnemyDieEvent;
+                m_enemies[i].GetComponent<EnemyHealthManager>().OnHit -= HandleEnemyHitEvent;
             }
         }
     }

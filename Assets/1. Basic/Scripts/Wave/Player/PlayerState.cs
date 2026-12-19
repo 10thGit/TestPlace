@@ -3,64 +3,75 @@ using UnityEngine;
 
 public class PlayerState : MonoBehaviour
 {
-    private bool canMove;
-    private bool canJump;
-    private bool canDash;
-    private bool canAttack;
-    private bool canSkill;
+    private bool m_canMove;
+    private bool m_canJump;
+    private bool m_canDash;
+    private bool m_canAttack;
+    private bool m_canSkill;
 
-    private bool isStunned;
-    private bool isInvincible;
+    private bool m_isStunned;
+    private bool m_isInvincible;
 
-    public bool CanMove => canMove;
-    public bool CanJump => canJump;
-    public bool CanDash => canDash;
-    public bool CanAttack => canAttack;
-    public bool CanSkill => canSkill;
+    private Vector3 m_dir;
 
-    public bool IsStunned => isStunned;
-    public bool IsInvincible => isInvincible;
+    public bool CanMove => m_canMove;
+    public bool CanJump => m_canJump;
+    public bool CanDash => m_canDash;
+    public bool CanAttack => m_canAttack;
+    public bool CanSkill => m_canSkill;
+
+    public bool IsStunned => m_isStunned;
+    public bool IsInvincible => m_isInvincible;
+
+    public Vector3 Direction => m_dir;
 
 
     private void Awake()
     {
-        canMove = true;
-        canJump = true;
-        canDash = true;
-        canAttack = true;
-        canSkill = true;
+        m_canMove = true;
+        m_canJump = true;
+        m_canDash = true;
+        m_canAttack = true;
+        m_canSkill = true;
 
-        isStunned = false;
-        isInvincible = false;
-    }
+        m_isStunned = false;
+        m_isInvincible = false;
+
+        m_dir = Vector3.right;
+}
 
     public void SetCanMove(bool pValue)
     {
-        canMove = pValue;
+        m_canMove = pValue;
     }
     public void SetCanJump(bool pValue)
     {
-        canJump = pValue;
+        m_canJump = pValue;
     }
     public void SetCanDash(bool pValue)
     {
-        canDash = pValue;
+        m_canDash = pValue;
     }
     public void SetCanAttack(bool pValue)
     {
-        canAttack = pValue;
+        m_canAttack = pValue;
     }
     public void SetCanSkill(bool pValue)
     {
-        canSkill = pValue;
+        m_canSkill = pValue;
     }
 
     public void SetStunned(bool pValue)
     {
-        isStunned = pValue;
+        m_isStunned = pValue;
     }
     public void SetInvincible(bool pValue)
     {
-        isInvincible = pValue;
+        m_isInvincible = pValue;
+    }
+
+    public void SetDirection(Vector3 pValue)
+    {
+        m_dir = pValue;
     }
 }

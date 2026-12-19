@@ -6,7 +6,7 @@ using UnityEngine.InputSystem.XR;
 using UnityEngine.UI;
 
 
-public class EnemyHealth : MonoBehaviour
+public class EnemyHealthManager : MonoBehaviour
 {
     [SerializeField] private GameObject m_healthPrefab;
     private Slider m_healthSlider;

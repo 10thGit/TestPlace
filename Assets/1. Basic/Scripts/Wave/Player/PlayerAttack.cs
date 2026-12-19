@@ -33,6 +33,7 @@ public class PlayerAttack : MonoBehaviour
         if (!pContext.performed || !m_state.CanAttack)
             return;
 
+        m_state.SetCanMove(false);
         m_state.SetCanAttack(false);
         StartCoroutine(Attack());
     }
@@ -47,8 +48,28 @@ public class PlayerAttack : MonoBehaviour
         m_trail.emitting = true;
         float elapsed = 0f;
 
-        // Attack Enemy
+        transform.position += m_state.Direction * 0.5f;
 
+        var hits = Physics.OverlapBox(
+            new Vector3(
+                transform.position.x + 3 * m_state.Direction.x,
+                transform.position.y,
+                transform.position.z
+            ),
+            new Vector2(6, 6),
+            Quaternion.identity
+        );
+
+        foreach (var hit in hits)
+        {
+            if (hit.tag == "Enemy")
+            {
+                //hit.GetComponent<EnemyBase>().TakeDamage(m_player.PlayerData.AttackDamage * m_player.DamageMultiply);
+                //Time.timeScale = 0;
+                //yield return new WaitForSecondsRealtime(0.025f);
+                //Time.timeScale = 1;
+            }
+        }
 
         while (elapsed < m_swingSpeed)
         {
@@ -70,6 +91,7 @@ public class PlayerAttack : MonoBehaviour
         m_sprite.sortingOrder = 0;
         m_weapon.transform.localPosition = m_origianlPos;
         m_weapon.transform.localEulerAngles = m_origianlAngle;
+        m_state.SetCanMove(true);
         m_state.SetCanAttack(true);
     }
 }

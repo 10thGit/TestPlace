@@ -9,7 +9,6 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField][Range(0, 3)] private float m_dashSpeed = 3;
     [SerializeField][Range(0, 10)] private float m_jumpSpeed = 10;
     private Vector3 m_moveDir = Vector3.zero;
-    private Vector3 m_lastMoveDir = Vector3.zero;
 
     private PlayerState m_state;
     private Rigidbody2D m_rb;
@@ -27,7 +26,7 @@ public class PlayerMovement : MonoBehaviour
             return;
 
         transform.position += m_moveDir * m_moveSpeed * Time.deltaTime;
-        float rotate = m_lastMoveDir == Vector3.right ? 0 : 180;
+        float rotate = m_state.Direction == Vector3.right ? 0 : 180;
         transform.rotation = Quaternion.Euler(0, rotate, 0);
     }
 
@@ -36,7 +35,7 @@ public class PlayerMovement : MonoBehaviour
         m_moveDir = new Vector3(pContext.ReadValue<Vector2>().x, 0, 0);
 
         if (m_moveDir != Vector3.zero)
-            m_lastMoveDir = m_moveDir;
+            m_state.SetDirection(m_moveDir);
     }
 
     public void OnJump(InputAction.CallbackContext pContext)
@@ -68,7 +67,7 @@ public class PlayerMovement : MonoBehaviour
 
     private IEnumerator Dash()
     {
-        transform.position += m_lastMoveDir * m_dashSpeed;
+        transform.position += m_state.Direction * m_dashSpeed;
 
         yield return new WaitForSeconds(0.1f);
         m_state.SetInvincible(false);

@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 
-public class PlayerHealth : MonoBehaviour
+public class PlayerHealthManager : MonoBehaviour
 {
     [SerializeField] private GameObject m_healthPrefab;
     private Slider m_healthSlider;
