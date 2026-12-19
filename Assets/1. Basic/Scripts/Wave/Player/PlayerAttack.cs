@@ -11,7 +11,7 @@ public class PlayerAttack : MonoBehaviour
 
     [SerializeField] private float m_swingStartAngle;
     [SerializeField] private float m_swingEndAngle;
-    [SerializeField] private float m_swingSpeed ;
+    [SerializeField] private float m_swingSpeed;
 
     private Player m_player;
     private SpriteRenderer m_sprite;
@@ -62,10 +62,8 @@ public class PlayerAttack : MonoBehaviour
 
         foreach (var hit in hits)
         {
-            Debug.Log("Hit: ", hit);
             if (hit.CompareTag("Enemy"))
             {
-                Debug.Log("EnemyHit: ", hit);
                 hit.GetComponent<Enemy>().Health.TakeDamage(m_player.Data.AttackDamage);
             }
         }

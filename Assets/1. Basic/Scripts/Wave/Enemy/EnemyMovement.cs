@@ -5,7 +5,6 @@ public class EnemyMovement : MonoBehaviour
 {
     private Enemy m_enemy;
     private Rigidbody2D m_rb;
-
     private Transform m_playerTransform;
 
 

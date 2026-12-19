@@ -22,6 +22,7 @@ public class ObjectHealth : MonoBehaviour
     {
         MaxHealth = pMaxHP;
         CurrentHealth = MaxHealth;
+        m_healthSlider.value = CurrentHealth / MaxHealth;
     }
 
     public void TakeDamage(float pDamage)
@@ -31,5 +32,8 @@ public class ObjectHealth : MonoBehaviour
 
         CurrentHealth -= pDamage;
         m_healthSlider.value = CurrentHealth / MaxHealth;
+
+        if(IsDead)
+            gameObject.SetActive(false);
     }
 }

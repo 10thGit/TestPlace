@@ -13,13 +13,11 @@ public class EnemyState : StateBase
 
     public Vector3 Direction => m_dir;
 
-
-    private void Awake()
+    public void Init()
     {
-        m_canMove = true;
-        m_canAttack = true;
-
-        m_dir = Vector3.right;
+        SetCanMove(true);
+        SetCanAttack(true);
+        SetDirection(Vector3.right);
     }
 
     public void SetCanMove(bool pValue)

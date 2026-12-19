@@ -16,6 +16,11 @@ public class Enemy : MonoBehaviour
     {
         m_state = GetComponent<EnemyState>();
         m_health = GetComponent<ObjectHealth>();
+    }
+
+    public void Init()
+    {
+        m_state.Init();
         m_health.SetMaxHealth(m_data.MaxHealth);
     }
 }

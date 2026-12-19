@@ -5,10 +5,9 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
-    private Vector3 m_moveDir = Vector3.zero;
-
     private Player m_player;
     private Rigidbody2D m_rb;
+    private Vector3 m_moveDir = Vector3.zero;
 
 
     private void Awake()
