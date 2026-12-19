@@ -1,16 +1,13 @@
 using UnityEngine;
 
 
-public class PlayerState : MonoBehaviour
+public class PlayerState : StateBase
 {
     private bool m_canMove;
     private bool m_canJump;
     private bool m_canDash;
     private bool m_canAttack;
     private bool m_canSkill;
-
-    private bool m_isStunned;
-    private bool m_isInvincible;
 
     private Vector3 m_dir;
 
@@ -19,9 +16,6 @@ public class PlayerState : MonoBehaviour
     public bool CanDash => m_canDash;
     public bool CanAttack => m_canAttack;
     public bool CanSkill => m_canSkill;
-
-    public bool IsStunned => m_isStunned;
-    public bool IsInvincible => m_isInvincible;
 
     public Vector3 Direction => m_dir;
 
@@ -34,11 +28,8 @@ public class PlayerState : MonoBehaviour
         m_canAttack = true;
         m_canSkill = true;
 
-        m_isStunned = false;
-        m_isInvincible = false;
-
         m_dir = Vector3.right;
-}
+    }
 
     public void SetCanMove(bool pValue)
     {
@@ -59,15 +50,6 @@ public class PlayerState : MonoBehaviour
     public void SetCanSkill(bool pValue)
     {
         m_canSkill = pValue;
-    }
-
-    public void SetStunned(bool pValue)
-    {
-        m_isStunned = pValue;
-    }
-    public void SetInvincible(bool pValue)
-    {
-        m_isInvincible = pValue;
     }
 
     public void SetDirection(Vector3 pValue)

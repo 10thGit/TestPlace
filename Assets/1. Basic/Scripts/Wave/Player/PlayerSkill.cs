@@ -20,7 +20,7 @@ public class PlayerSkill : MonoBehaviour
 
     public void OnSkill(InputAction.CallbackContext pContext)
     {
-        if (!pContext.performed || !m_state.CanSkill)
+        if (!pContext.performed || !m_state.CanSkill || m_state.IsStunned)
             return;
 
         m_state.SetCanMove(false);

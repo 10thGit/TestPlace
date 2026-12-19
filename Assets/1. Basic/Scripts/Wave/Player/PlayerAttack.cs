@@ -30,7 +30,7 @@ public class PlayerAttack : MonoBehaviour
 
     public void OnAttack(InputAction.CallbackContext pContext)
     {
-        if (!pContext.performed || !m_state.CanAttack)
+        if (!pContext.performed || !m_state.CanAttack || m_state.IsStunned)
             return;
 
         m_state.SetCanMove(false);
