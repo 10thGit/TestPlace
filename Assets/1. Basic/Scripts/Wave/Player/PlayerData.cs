@@ -10,6 +10,10 @@ public class PlayerData : ScriptableObject
     public float DashSpeed;
     public float JumpSpeed;
     
-    public float AttackPower;
-    public float AttackSpeed;
+    public float AttackDamage;
+    public float AttackCoolTime;
+
+    public float SkillDamage;
+    public float SkillStunTime;
+    public float SkillCoolTime;
 }

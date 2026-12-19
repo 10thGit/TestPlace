@@ -16,5 +16,8 @@ MonoBehaviour:
   MoveSpeed: 5
   DashSpeed: 3
   JumpSpeed: 10
-  AttackPower: 20
-  AttackSpeed: 1
+  AttackDamage: 20
+  AttackCoolTime: 0.25
+  SkillDamage: 50
+  SkillStunTime: 1.5
+  SkillCoolTime: 5

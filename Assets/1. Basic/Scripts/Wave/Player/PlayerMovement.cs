@@ -8,14 +8,12 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 m_moveDir = Vector3.zero;
 
     private PlayerState m_state;
-    private PlayerData m_data;
     private Rigidbody2D m_rb;
 
 
     private void Awake()
     {
         m_state = GetComponent<PlayerState>();
-        m_data = GetComponent<PlayerData>();
         m_rb = GetComponent<Rigidbody2D>();
     }
 
@@ -24,7 +22,7 @@ public class PlayerMovement : MonoBehaviour
         if (!m_state.CanMove || m_state.IsStunned)
             return;
 
-        transform.position += m_moveDir * m_data.MoveSpeed * Time.deltaTime;
+        transform.position += m_moveDir * m_state.Data.MoveSpeed * Time.deltaTime;
         float rotate = m_state.Direction == Vector3.right ? 0 : 180;
         transform.rotation = Quaternion.Euler(0, rotate, 0);
     }
@@ -43,7 +41,7 @@ public class PlayerMovement : MonoBehaviour
             return;
 
         m_state.SetCanJump(false);
-        m_rb.AddForce(Vector2.up * m_data.JumpSpeed, ForceMode2D.Impulse);
+        m_rb.AddForce(Vector2.up * m_state.Data.JumpSpeed, ForceMode2D.Impulse);
     }
 
     private void OnCollisionEnter2D(Collision2D pCollision)
@@ -69,7 +67,7 @@ public class PlayerMovement : MonoBehaviour
 
     private IEnumerator Dash()
     {
-        transform.position += m_state.Direction * m_data.DashSpeed;
+        transform.position += m_state.Direction * m_state.Data.DashSpeed;
 
         yield return new WaitForSeconds(0.1f);
         m_state.SetInvincible(false);

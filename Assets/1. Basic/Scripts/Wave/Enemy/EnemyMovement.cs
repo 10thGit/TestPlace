@@ -3,8 +3,6 @@ using UnityEngine;
 
 public class EnemyMovement : MonoBehaviour
 {
-    [SerializeField] private float m_moveSpeed;
-
     private EnemyState m_state;
     private Rigidbody2D m_rb;
 
@@ -24,7 +22,7 @@ public class EnemyMovement : MonoBehaviour
             return;
 
         m_state.SetDirection(new Vector2(m_playerTransform.position.x - m_rb.position.x, 0).normalized);
-        m_rb.linearVelocity = new Vector2(m_state.Direction.x * m_moveSpeed, m_rb.linearVelocity.y);
+        m_rb.linearVelocity = new Vector2(m_state.Direction.x * m_state.Data.MoveSpeed, m_rb.linearVelocity.y);
 
         float rotate = m_state.Direction == Vector3.right ? 0 : 180;
         transform.rotation = Quaternion.Euler(0, rotate, 0);

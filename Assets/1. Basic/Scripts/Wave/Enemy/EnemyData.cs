@@ -6,6 +6,7 @@ public class EnemyData : ScriptableObject
 {
     public float MaxHealth;
     public float MoveSpeed;
-    public float AttackPower;
-    public float AttackSpeed;
+
+    public float AttackDamage;
+    public float AttackCoolTime;
 }

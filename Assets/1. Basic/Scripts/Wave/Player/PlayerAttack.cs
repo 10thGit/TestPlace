@@ -64,10 +64,7 @@ public class PlayerAttack : MonoBehaviour
         {
             if (hit.tag == "Enemy")
             {
-                //hit.GetComponent<EnemyBase>().TakeDamage(m_player.PlayerData.AttackDamage * m_player.DamageMultiply);
-                //Time.timeScale = 0;
-                //yield return new WaitForSecondsRealtime(0.025f);
-                //Time.timeScale = 1;
+                hit.GetComponent<ObjectHealth>().TakeDamage(m_state.Data.AttackDamage);
             }
         }
 
@@ -92,6 +89,9 @@ public class PlayerAttack : MonoBehaviour
         m_weapon.transform.localPosition = m_origianlPos;
         m_weapon.transform.localEulerAngles = m_origianlAngle;
         m_state.SetCanMove(true);
+
+        yield return new WaitForSeconds(m_state.Data.AttackCoolTime - 0.1f);
+
         m_state.SetCanAttack(true);
     }
 }

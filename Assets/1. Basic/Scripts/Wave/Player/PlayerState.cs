@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class PlayerState : StateBase
 {
+    [SerializeField] private PlayerData m_playerData;
+
     private bool m_canMove;
     private bool m_canJump;
     private bool m_canDash;
@@ -10,6 +12,8 @@ public class PlayerState : StateBase
     private bool m_canSkill;
 
     private Vector3 m_dir;
+
+    public PlayerData Data => m_playerData;
 
     public bool CanMove => m_canMove;
     public bool CanJump => m_canJump;

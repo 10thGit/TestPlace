@@ -12182,7 +12182,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8861b138d03283b488933d77c0e8de4b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_moveSpeed: 4
 --- !u!114 &1848599204
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12195,6 +12194,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 893d0eb80c8153d4aa9956dc41692639, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_enemyData: {fileID: 11400000, guid: 5d107568213a5594d8c8daedfab032e3, type: 2}
 --- !u!61 &1848599205
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -12739,9 +12739,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9e9fe4ebfecc84fb3d7b521a5ba4f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_moveSpeed: 5
-  m_dashSpeed: 3
-  m_jumpSpeed: 10
 --- !u!114 &1972164586
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12786,6 +12783,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c1326cb930262e4d87fa8c3f73971d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_playerData: {fileID: 11400000, guid: 4d560baf523d0294bac6c259e053d2b5, type: 2}
 --- !u!114 &1972164589
 MonoBehaviour:
   m_ObjectHideFlags: 0

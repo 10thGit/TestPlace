@@ -1,8 +1,6 @@
 using System.Collections;
-using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UI;
 
 
 public class PlayerSkill : MonoBehaviour
@@ -33,7 +31,6 @@ public class PlayerSkill : MonoBehaviour
 
     private IEnumerator Skill()
     {
-        // Stun Enemy
         var hits = Physics.OverlapBox(
             transform.position,
             new Vector2(30, 20),
@@ -44,10 +41,7 @@ public class PlayerSkill : MonoBehaviour
         {
             if (hit.tag == "Enemy")
             {
-                //hit.GetComponent<EnemyBase>().TakeDamage(m_player.PlayerData.AttackDamage * m_player.DamageMultiply);
-                //Time.timeScale = 0;
-                //yield return new WaitForSecondsRealtime(0.025f);
-                //Time.timeScale = 1;
+                hit.GetComponent<EnemyState>().SetStunned(m_state.Data.SkillStunTime);
             }
         }
 
@@ -70,7 +64,6 @@ public class PlayerSkill : MonoBehaviour
 
     private IEnumerator AfterSkill()
     {
-        // Attack Enemy
         var hits = Physics.OverlapBox(
             transform.position,
             new Vector2(30, 20),
@@ -81,10 +74,7 @@ public class PlayerSkill : MonoBehaviour
         {
             if (hit.tag == "Enemy")
             {
-                //hit.GetComponent<EnemyBase>().TakeDamage(m_player.PlayerData.AttackDamage * m_player.DamageMultiply);
-                //Time.timeScale = 0;
-                //yield return new WaitForSecondsRealtime(0.025f);
-                //Time.timeScale = 1;
+                hit.GetComponent<ObjectHealth>().TakeDamage(m_state.Data.SkillDamage);
             }
         }
 
@@ -97,7 +87,10 @@ public class PlayerSkill : MonoBehaviour
         m_state.SetCanMove(true);
         m_state.SetCanDash(true);
         m_state.SetCanAttack(true);
-        m_state.SetCanSkill(true);
         m_state.SetInvincible(false);
+
+        yield return new WaitForSeconds(m_state.Data.SkillCoolTime);
+
+        m_state.SetCanSkill(true);
     }
 }

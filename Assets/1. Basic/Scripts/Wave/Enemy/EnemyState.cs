@@ -3,10 +3,14 @@ using UnityEngine;
 
 public class EnemyState : StateBase
 {
+    [SerializeField] private EnemyData m_enemyData;
+
     private bool m_canMove;
     private bool m_canAttack;
 
     private Vector3 m_dir;
+
+    public EnemyData Data => m_enemyData;
 
     public bool CanMove => m_canMove;
     public bool CanAttack => m_canAttack;

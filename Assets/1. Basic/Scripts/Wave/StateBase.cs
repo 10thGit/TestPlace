@@ -21,11 +21,14 @@ public class StateBase : MonoBehaviour
     {
         m_isStunned = pValue;
     }
-    public void SetStunned(int pTime)
+    public void SetStunned(float pTime)
     {
+        if (m_isStunned)
+            return;
+
         StartCoroutine(StunTime(pTime));
     }
-    private IEnumerator StunTime(int pTime)
+    private IEnumerator StunTime(float pTime)
     {
         m_isStunned = true;
         yield return new WaitForSeconds(pTime);
@@ -34,5 +37,18 @@ public class StateBase : MonoBehaviour
     public void SetInvincible(bool pValue)
     {
         m_isInvincible = pValue;
+    }
+    public void SetInvincible(float pTime)
+    {
+        if (m_isInvincible)
+            return;
+
+        StartCoroutine(InvincibleTime(pTime));
+    }
+    private IEnumerator InvincibleTime(float pTime)
+    {
+        m_isInvincible = true;
+        yield return new WaitForSeconds(pTime);
+        m_isInvincible = false;
     }
 }
