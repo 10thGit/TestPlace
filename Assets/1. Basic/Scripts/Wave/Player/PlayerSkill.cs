@@ -8,40 +8,36 @@ public class PlayerSkill : MonoBehaviour
     [SerializeField] private GameObject m_skillEffect;
     [SerializeField] private GameObject m_skillCard;
 
-    private PlayerState m_state;
+    private Player m_player;
 
 
     private void Awake()
     {
-        m_state = GetComponent<PlayerState>();
+        m_player = GetComponent<Player>();
     }
 
     public void OnSkill(InputAction.CallbackContext pContext)
     {
-        if (!pContext.performed || !m_state.CanSkill || m_state.IsStunned)
+        if (!pContext.performed || !m_player.State.CanSkill || m_player.State.IsStunned)
             return;
 
-        m_state.SetCanMove(false);
-        m_state.SetCanDash(false);
-        m_state.SetCanAttack(false);
-        m_state.SetCanSkill(false);
-        m_state.SetInvincible(true);
+        m_player.State.SetCanMove(false);
+        m_player.State.SetCanDash(false);
+        m_player.State.SetCanAttack(false);
+        m_player.State.SetCanSkill(false);
+        m_player.State.SetInvincible(true);
         StartCoroutine(Skill());
     }
 
     private IEnumerator Skill()
     {
-        var hits = Physics.OverlapBox(
-            transform.position,
-            new Vector2(30, 20),
-            Quaternion.identity
-        );
+        var hits = Physics2D.OverlapBoxAll(transform.position, new Vector2(30, 20), 0);
 
         foreach (var hit in hits)
         {
-            if (hit.tag == "Enemy")
+            if (hit.CompareTag("Enemy"))
             {
-                hit.GetComponent<EnemyState>().SetStunned(m_state.Data.SkillStunTime);
+                hit.GetComponent<Enemy>().State.SetStunned(m_player.Data.SkillStunTime);
             }
         }
 
@@ -64,17 +60,13 @@ public class PlayerSkill : MonoBehaviour
 
     private IEnumerator AfterSkill()
     {
-        var hits = Physics.OverlapBox(
-            transform.position,
-            new Vector2(30, 20),
-            Quaternion.identity
-        );
+        var hits = Physics2D.OverlapBoxAll(transform.position, new Vector2(30, 20), 0);
 
         foreach (var hit in hits)
         {
-            if (hit.tag == "Enemy")
+            if (hit.CompareTag("Enemy"))
             {
-                hit.GetComponent<ObjectHealth>().TakeDamage(m_state.Data.SkillDamage);
+                hit.GetComponent<Enemy>().Health.TakeDamage(m_player.Data.SkillDamage);
             }
         }
 
@@ -84,13 +76,13 @@ public class PlayerSkill : MonoBehaviour
         yield return new WaitForSeconds(1f);
 
         m_skillCard.SetActive(false);
-        m_state.SetCanMove(true);
-        m_state.SetCanDash(true);
-        m_state.SetCanAttack(true);
-        m_state.SetInvincible(false);
+        m_player.State.SetCanMove(true);
+        m_player.State.SetCanDash(true);
+        m_player.State.SetCanAttack(true);
+        m_player.State.SetInvincible(false);
 
-        yield return new WaitForSeconds(m_state.Data.SkillCoolTime);
+        yield return new WaitForSeconds(m_player.Data.SkillCoolTime);
 
-        m_state.SetCanSkill(true);
+        m_player.State.SetCanSkill(true);
     }
 }

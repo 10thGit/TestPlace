@@ -7,23 +7,23 @@ public class PlayerMovement : MonoBehaviour
 {
     private Vector3 m_moveDir = Vector3.zero;
 
-    private PlayerState m_state;
+    private Player m_player;
     private Rigidbody2D m_rb;
 
 
     private void Awake()
     {
-        m_state = GetComponent<PlayerState>();
+        m_player = GetComponent<Player>();
         m_rb = GetComponent<Rigidbody2D>();
     }
 
     void Update()
     {
-        if (!m_state.CanMove || m_state.IsStunned)
+        if (!m_player.State.CanMove || m_player.State.IsStunned)
             return;
 
-        transform.position += m_moveDir * m_state.Data.MoveSpeed * Time.deltaTime;
-        float rotate = m_state.Direction == Vector3.right ? 0 : 180;
+        transform.position += m_moveDir * m_player.Data.MoveSpeed * Time.deltaTime;
+        float rotate = m_player.State.Direction == Vector3.right ? 0 : 180;
         transform.rotation = Quaternion.Euler(0, rotate, 0);
     }
 
@@ -32,47 +32,47 @@ public class PlayerMovement : MonoBehaviour
         m_moveDir = new Vector3(pContext.ReadValue<Vector2>().x, 0, 0);
 
         if (m_moveDir != Vector3.zero)
-            m_state.SetDirection(m_moveDir);
+            m_player.State.SetDirection(m_moveDir);
     }
 
     public void OnJump(InputAction.CallbackContext pContext)
     {
-        if (!pContext.performed || !m_state.CanJump || m_state.IsStunned)
+        if (!pContext.performed || !m_player.State.CanJump || m_player.State.IsStunned)
             return;
 
-        m_state.SetCanJump(false);
-        m_rb.AddForce(Vector2.up * m_state.Data.JumpSpeed, ForceMode2D.Impulse);
+        m_player.State.SetCanJump(false);
+        m_rb.AddForce(Vector2.up * m_player.Data.JumpSpeed, ForceMode2D.Impulse);
     }
 
     private void OnCollisionEnter2D(Collision2D pCollision)
     {
         if(pCollision.transform.CompareTag("Ground") || pCollision.transform.CompareTag("Enemy"))
         {
-            if (m_state.CanJump == false)
+            if (m_player.State.CanJump == false)
             {
-                m_state.SetCanJump(true);
+                m_player.State.SetCanJump(true);
             }
         }
     }
 
     public void OnDash(InputAction.CallbackContext pContext)
     {
-        if (!pContext.performed || !m_state.CanDash || m_state.IsStunned)
+        if (!pContext.performed || !m_player.State.CanDash || m_player.State.IsStunned)
             return;
 
-        m_state.SetCanDash(false);
-        m_state.SetInvincible(true);
+        m_player.State.SetCanDash(false);
+        m_player.State.SetInvincible(true);
         StartCoroutine(Dash());
     }
 
     private IEnumerator Dash()
     {
-        transform.position += m_state.Direction * m_state.Data.DashSpeed;
+        transform.position += m_player.State.Direction * m_player.Data.DashSpeed;
 
         yield return new WaitForSeconds(0.1f);
-        m_state.SetInvincible(false);
+        m_player.State.SetInvincible(false);
 
         yield return new WaitForSeconds(0.4f);
-        m_state.SetCanDash(true);
+        m_player.State.SetCanDash(true);
     }
 }

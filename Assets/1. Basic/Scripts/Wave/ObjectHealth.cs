@@ -7,9 +7,9 @@ public class ObjectHealth : MonoBehaviour
     [SerializeField] private Slider m_healthSlider;
     private StateBase m_state;
 
-    public float MaxHP { get; private set; }
-    public float CurrentHP { get; private set; }
-    public bool IsDead => CurrentHP <= 0;
+    public float MaxHealth { get; private set; }
+    public float CurrentHealth { get; private set; }
+    public bool IsDead => CurrentHealth <= 0;
 
 
     private void Awake()
@@ -18,10 +18,10 @@ public class ObjectHealth : MonoBehaviour
     }
 
 
-    public void SetMaxHP(float pMaxHP)
+    public void SetMaxHealth(float pMaxHP)
     {
-        MaxHP = pMaxHP;
-        CurrentHP = MaxHP;
+        MaxHealth = pMaxHP;
+        CurrentHealth = MaxHealth;
     }
 
     public void TakeDamage(float pDamage)
@@ -29,7 +29,7 @@ public class ObjectHealth : MonoBehaviour
         if (IsDead || pDamage <= 0 || m_state.IsInvincible)
             return;
 
-        CurrentHP -= pDamage;
-        m_healthSlider.value = CurrentHP / MaxHP;
+        CurrentHealth -= pDamage;
+        m_healthSlider.value = CurrentHealth / MaxHealth;
     }
 }

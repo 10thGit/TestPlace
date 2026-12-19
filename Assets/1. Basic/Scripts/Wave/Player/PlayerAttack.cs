@@ -13,7 +13,7 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private float m_swingEndAngle;
     [SerializeField] private float m_swingSpeed ;
 
-    private PlayerState m_state;
+    private Player m_player;
     private SpriteRenderer m_sprite;
     private Vector3 m_origianlPos;
     private Vector3 m_origianlAngle;
@@ -21,7 +21,7 @@ public class PlayerAttack : MonoBehaviour
 
     private void Awake()
     {
-        m_state = GetComponent<PlayerState>();
+        m_player = GetComponent<Player>();
         m_sprite = m_weapon.GetComponent<SpriteRenderer>();
         m_origianlPos = m_weapon.transform.localPosition;
         m_origianlAngle = m_weapon.transform.localEulerAngles;
@@ -30,11 +30,11 @@ public class PlayerAttack : MonoBehaviour
 
     public void OnAttack(InputAction.CallbackContext pContext)
     {
-        if (!pContext.performed || !m_state.CanAttack || m_state.IsStunned)
+        if (!pContext.performed || !m_player.State.CanAttack || m_player.State.IsStunned)
             return;
 
-        m_state.SetCanMove(false);
-        m_state.SetCanAttack(false);
+        m_player.State.SetCanMove(false);
+        m_player.State.SetCanAttack(false);
         StartCoroutine(Attack());
     }
 
@@ -48,23 +48,25 @@ public class PlayerAttack : MonoBehaviour
         m_trail.emitting = true;
         float elapsed = 0f;
 
-        transform.position += m_state.Direction * 0.5f;
+        transform.position += m_player.State.Direction * 0.5f;
 
-        var hits = Physics.OverlapBox(
+        var hits = Physics2D.OverlapBoxAll(
             new Vector3(
-                transform.position.x + 3 * m_state.Direction.x,
+                transform.position.x + 3 * m_player.State.Direction.x,
                 transform.position.y,
                 transform.position.z
             ),
             new Vector2(6, 6),
-            Quaternion.identity
+            0
         );
 
         foreach (var hit in hits)
         {
-            if (hit.tag == "Enemy")
+            Debug.Log("Hit: ", hit);
+            if (hit.CompareTag("Enemy"))
             {
-                hit.GetComponent<ObjectHealth>().TakeDamage(m_state.Data.AttackDamage);
+                Debug.Log("EnemyHit: ", hit);
+                hit.GetComponent<Enemy>().Health.TakeDamage(m_player.Data.AttackDamage);
             }
         }
 
@@ -88,10 +90,10 @@ public class PlayerAttack : MonoBehaviour
         m_sprite.sortingOrder = 0;
         m_weapon.transform.localPosition = m_origianlPos;
         m_weapon.transform.localEulerAngles = m_origianlAngle;
-        m_state.SetCanMove(true);
+        m_player.State.SetCanMove(true);
 
-        yield return new WaitForSeconds(m_state.Data.AttackCoolTime - 0.1f);
+        yield return new WaitForSeconds(m_player.Data.AttackCoolTime - 0.1f);
 
-        m_state.SetCanAttack(true);
+        m_player.State.SetCanAttack(true);
     }
 }

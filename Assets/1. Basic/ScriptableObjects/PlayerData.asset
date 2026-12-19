@@ -19,5 +19,5 @@ MonoBehaviour:
   AttackDamage: 20
   AttackCoolTime: 0.25
   SkillDamage: 50
-  SkillStunTime: 1.5
-  SkillCoolTime: 5
+  SkillStunTime: 2
+  SkillCoolTime: 3
